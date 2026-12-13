@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadenzra — sign in</title>
+<meta name="claude:search" content="Cadenzra sign in and create account page. Dark charcoal page, giant pink script wordmark, email and Google sign-in.">
+<meta name="theme-color" content="#171717">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main class="auth-wrap split" id="main">
+  <div class="auth-photo" aria-hidden="true">
+    <div class="ph" style="background-image:url(media/sax.jpg)"></div><div class="ph" style="background-image:url(media/violin.jpg)"></div><div class="ph" style="background-image:url(media/trumpet.jpg)"></div><div class="ph" style="background-image:url(media/flute.jpg)"></div>
+    <a class="home" href="index.html">Cadenzra</a>
+    <div class="cap"><span class="big">Find your cadence</span><p>The right cadence turns marketing into music. A week of social media posts, planned, free for good.</p></div>
+  </div>
+  <div class="auth-side"><div class="auth-card">
+    <a class="logo" href="index.html" aria-label="Cadenzra home">Cadenzra</a>
+    <h1 id="title">Create your <em class="script" style="color:var(--pink);text-transform:none;font-weight:400;font-size:1.15em">account</em></h1>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-up" class="on">Create account</button>
+      <button type="button" role="tab" id="tab-in">Sign in</button>
+    </div>
+    <form id="form" autocomplete="on" novalidate>
+      <div class="field" id="name-field"><label for="name">your name</label><input id="name" name="name" autocomplete="name" placeholder="Alex"></div>
+      <div class="field"><label for="email">email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+      <div class="field"><label for="pw">password</label><input id="pw" name="pw" type="password" autocomplete="new-password" placeholder="At least 6 characters" required></div>
+      <button class="btn wide-btn" id="go" type="submit">Create account</button>
+      <button class="btn ghost wide-btn" id="gbtn" type="button">Continue with Google</button>
+      <p class="err" id="err" role="alert"></p>
+      <p class="who"><a href="#" id="forgot" style="text-decoration:underline" hidden>Forgot your password?</a></p>
+    </form>
+  </div></div>
+</main>
+<script src="js/auth.js"></script>
+<script type="module" src="js/fb.js"></script>
+</body>
+</html>

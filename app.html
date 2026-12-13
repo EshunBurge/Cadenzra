@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadenzra</title>
+<meta name="claude:search" content="Cadenzra app. After signing in, a person answers one question per screen about their business, then gets suggested social media posts and a Monday to Sunday plan. Dark page, pink accents, piano keys as the progress bar.">
+<meta name="theme-color" content="#171717">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="gate" class="auth-wrap"><span class="logo" style="font-size:64px">Cadenzra</span></div>
+
+<!-- one question at a time -->
+<div class="wizard" id="wizard" hidden>
+  <div class="wiz-bg" id="wizbg" aria-hidden="true"><i style="background-image:url(media/sax.jpg)"></i><i style="background-image:url(media/violin.jpg)"></i><i style="background-image:url(media/trumpet.jpg)"></i><i style="background-image:url(media/flute.jpg)"></i></div>
+  <div class="wiz-top">
+    <a class="logo" href="index.html" aria-label="Cadenzra home">Cadenzra</a>
+    <span><span class="who" id="who-w"></span> <button class="btn ghost sm" type="button" id="out-w">Sign out</button></span>
+  </div>
+  <div class="wiz-body"><div class="wiz-step" id="step"></div><aside class="wiz-preview" id="preview" aria-label="Preview of your first post"></aside></div>
+  <div class="wiz-keys"><div class="keyboard" id="kb-wiz" aria-hidden="true"></div></div>
+</div>
+
+<!-- the planner -->
+<div class="app-shell" id="dash" hidden>
+  <aside class="side">
+    <a class="logo" href="index.html" aria-label="Cadenzra home">Cadenzra</a>
+    <nav class="nav" id="nav" aria-label="App sections">
+      <button data-view="ideas" class="active">Posts to write</button>
+      <button data-view="plan">This week</button>
+      <button data-view="edit">Your answers</button>
+    </nav>
+    <div class="foot"><span class="who" id="who-d"></span><br><a href="#" id="out-d" style="text-decoration:underline">Sign out</a></div>
+  </aside>
+  <main class="main" id="main">
+    <p class="live" id="live" role="status" aria-live="polite"></p>
+
+    <section class="view active" id="view-ideas">
+      <h1 class="serif">Your posts, <em>written.</em></h1>
+      <p class="sub" id="ideas-sub">Ideas written for your business. Add the ones you like to this week's plan.</p>
+      <div class="filters" id="filters"></div>
+      <div class="bar-actions" style="margin:-6px 0 22px">
+        <button class="btn sm" id="refresh-btn">New ideas</button>
+        <button class="btn sm ghost" id="more-btn">Show more</button>
+        <span class="status" id="ideas-status" role="status"></span><span class="tag" id="ai-note"></span>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="view" id="view-plan">
+      <h1 class="serif">Play the <em>week.</em></h1>
+      <p class="sub" id="plan-sub">Move posts between days, tick them off as you publish.</p>
+      <div class="meter">
+        <div class="track" aria-hidden="true"><div class="fill" id="meter-fill"></div></div>
+        <div class="tag" id="meter-label"></div>
+      </div>
+      <div class="bar-actions" style="margin:-6px 0 22px">
+        <button class="btn sm" id="autofill-btn">Fill my week</button>
+        <button class="btn sm ghost" id="clearplan-btn">Clear plan</button>
+        <span class="tag" id="streak-label"></span>
+      </div>
+      <div class="plan-week" id="plan-week"></div>
+    </section>
+
+    <section class="view" id="view-edit">
+      <h1 class="serif">Your <em>answers.</em></h1>
+      <p class="sub">The more specific these are, the better your posts. Pick any one to change it.</p>
+      <div class="answers" id="answers"></div>
+      <div class="bar-actions" style="margin-top:26px"><button class="btn" id="redo-btn">Go through all the questions again</button></div>
+    </section>
+  </main>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script type="module" src="js/fb.js"></script>
+</body>
+</html>

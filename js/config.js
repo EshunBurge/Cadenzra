@@ -1,0 +1,5 @@
+/* Optional AI backend.
+   A static site can't hold an API key safely, so AI calls go to a small server you deploy yourself
+   (for example a Cloudflare Worker, like the one used by the Ramble Ventures dashboard).
+   It must accept POST {prompt, data} and return {text}. Leave empty to keep the built-in idea engine only. */
+window.CADENZRA_AI_ENDPOINT = "";
