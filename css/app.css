@@ -96,3 +96,33 @@ body{background:#050505 !important;}
 .plan-item .row{flex-wrap:nowrap !important;gap:5px !important;}
 .plan-item .row button{white-space:nowrap;padding:5px 4px !important;font-size:11px !important;min-width:0;}
 .plan-item select{font-size:11px !important;}
+
+/* single-page shell */
+[hidden]{display:none !important;}
+#landing[hidden],#appview[hidden]{display:none !important;}
+body.in-app{overflow:auto;}
+.sub-note{color:var(--muted);font-size:13px;margin-top:6px;}
+
+/* quality + editing */
+.why-line{font-size:13px;color:var(--gold,#F2C879);margin:-2px 0 10px;line-height:1.45;}
+.fb-box{margin:0 0 26px;padding:16px 18px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.03);}
+.fb-box label{display:block;font-size:14px;color:var(--muted);margin-bottom:10px;}
+.fb-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.fb-row input{flex:1;min-width:200px;background:#0b0b0b;border:1px solid rgba(255,255,255,.16);border-radius:10px;color:var(--text);padding:11px 14px;font:inherit;font-size:15px;}
+.biz-group{margin:0 0 34px;}
+.biz-group h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:700;}
+.biz-f{margin:0 0 18px;}
+.biz-f label{display:block;font-weight:700;font-size:15px;margin-bottom:8px;}
+.biz-f input,.biz-f textarea{width:100%;background:#0b0b0b;border:1px solid rgba(255,255,255,.16);border-radius:10px;color:var(--text);padding:12px 14px;font:inherit;font-size:15px;line-height:1.5;resize:vertical;}
+.biz-f input:focus,.biz-f textarea:focus,.fb-row input:focus{outline:none;border-color:var(--pink);}
+.biz-f .choices{display:flex;gap:8px;flex-wrap:wrap;}
+.past-voice{margin:0 0 24px;}.past-voice h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;}
+.past-voice ul{list-style:none;display:grid;gap:6px;padding:0;}.past-voice li{font-size:15px;}
+.past-list{display:grid;gap:14px;}
+.past{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.03);}
+.past.fav{border-color:var(--gold,#F2C879);}
+.past .pt{white-space:pre-wrap;font-size:14px;color:var(--muted);margin-bottom:12px;max-height:180px;overflow:auto;}
+
+.wiz-q.long{font-size:clamp(26px,3.3vw,48px) !important;line-height:1.08;}
+.wiz-q.long em{font-size:1.05em;}
+@media (max-width:900px){.app-shell{grid-template-columns:minmax(0,1fr) !important;}.main{min-width:0;}.filters{flex-wrap:wrap;}.side .logo{font-size:30px;}.fb-row input{min-width:0;}}

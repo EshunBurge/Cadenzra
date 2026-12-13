@@ -6,8 +6,9 @@ Static site, no build step. Open `index.html`, or host the folder on GitHub Page
 
 ## Pages
 - `index.html` landing page (piano keys, pink accents)
-- `login.html` create account / sign in (email and Google)
-- `app.html` step-by-step setup, post ideas, weekly plan, edit answers
+- `index.html` the whole site: landing, sign in, setup, planner (hash routes #start #signin #app, no page loads)
+- `login.html` / `app.html` redirect stubs to index.html
+- `js/voice.js` reads past posts; `js/writer.js` writes finished posts; `js/router.js` routing
 
 ## Accounts and data (Firebase)
 Uses the same Firebase project as Aquanauts (`aquanauts-46de3`). Each person's data is one document at `cadenzra_users/{uid}`.

@@ -10,9 +10,12 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/landing.css" id="css-landing">
+<link rel="stylesheet" href="css/style.css" id="css-app1" media="not all">
+<link rel="stylesheet" href="css/app.css" id="css-app2" media="not all">
 </head>
 <body class="locked">
+<div id="landing">
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="glow" id="glow" aria-hidden="true"></div>
@@ -25,8 +28,8 @@
 <header class="bar">
   <a class="logo" href="#top" aria-label="Cadenzra home" id="bar-logo">Cadenzra</a>
   <nav class="nav-top" aria-label="Account">
-    <a class="plain" href="login.html#in">Sign in</a>
-    <a class="btn sm" href="login.html">Start free</a>
+    <a class="plain" href="#signin">Sign in</a>
+    <a class="btn sm" href="#start">Start free</a>
   </nav>
 </header>
 
@@ -61,7 +64,7 @@
         <p class="chap-k">The flute</p>
         <h2>Repeat it until they <em>hum along.</em></h2>
         <p>Play the same pattern week after week and people start to remember it without trying. That is a cadence: a rhythm so regular it becomes familiar. Cadenzra builds yours from your own answers.</p>
-        <a class="chap-link" href="login.html">Find your cadence <span aria-hidden="true">→</span></a>
+        <a class="chap-link" href="#start">Find your cadence <span aria-hidden="true">→</span></a>
       </article>
     </div>
     <div class="play-line" aria-hidden="true"><i id="playline"></i></div>
@@ -233,7 +236,7 @@
   <div class="cta-photo l" aria-hidden="true"><img src="media/sax.jpg" alt="" loading="lazy"></div><div class="cta-photo r" aria-hidden="true"><img src="media/flute.jpg" alt="" loading="lazy"></div>
   <div class="big reveal">Find your cadence</div>
   <p class="cta-sub reveal">The right cadence turns marketing into music. Answer a few questions and get a week of posts, planned. Free, and it always will be.</p>
-  <a class="btn reveal" href="login.html">Plan my week <span aria-hidden="true">→</span></a>
+  <a class="btn reveal" href="#start">Plan my week <span aria-hidden="true">→</span></a>
 </section>
 </main>
 
@@ -242,6 +245,118 @@
   <span class="mono">The right cadence turns marketing into music.</span>
 </footer>
 
+</div>
+<div id="appview" hidden>
+<main class="auth-wrap split" id="authview" hidden>
+  <div class="auth-photo" aria-hidden="true">
+    <div class="ph" style="background-image:url(media/sax.jpg)"></div><div class="ph" style="background-image:url(media/violin.jpg)"></div><div class="ph" style="background-image:url(media/trumpet.jpg)"></div><div class="ph" style="background-image:url(media/flute.jpg)"></div>
+    <a class="home" href="#home">Cadenzra</a>
+    <div class="cap"><span class="big">Find your cadence</span><p>The right cadence turns marketing into music. A week of social media posts, planned, free for good.</p></div>
+  </div>
+  <div class="auth-side"><div class="auth-card">
+    <a class="logo" href="#home" aria-label="Cadenzra home">Cadenzra</a>
+    <h1 id="title">Create your <em class="script" style="color:var(--pink);text-transform:none;font-weight:400;font-size:1.15em">account</em></h1>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-up" class="on">Create account</button>
+      <button type="button" role="tab" id="tab-in">Sign in</button>
+    </div>
+    <form id="form" autocomplete="on" novalidate>
+      <div class="field" id="name-field"><label for="acct-name">your name</label><input id="acct-name" name="name" autocomplete="name" placeholder="Alex"></div>
+      <div class="field"><label for="email">email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+      <div class="field"><label for="pw">password</label><input id="pw" name="pw" type="password" autocomplete="new-password" placeholder="At least 6 characters" required></div>
+      <button class="btn wide-btn" id="go" type="submit">Create account</button>
+      <button class="btn ghost wide-btn" id="gbtn" type="button">Continue with Google</button>
+      <p class="err" id="err" role="alert"></p>
+      <p class="who" id="localnote" style="margin-top:8px"></p>
+      <p class="who"><a href="#" id="forgot" style="text-decoration:underline" hidden>Forgot your password?</a></p>
+    </form>
+  </div></div>
+</main>
+<div id="gate" class="auth-wrap" hidden><span class="logo" style="font-size:64px">Cadenzra</span></div>
+
+<!-- one question at a time -->
+<div class="wizard" id="wizard" hidden>
+  <div class="wiz-bg" id="wizbg" aria-hidden="true"><i style="background-image:url(media/sax.jpg)"></i><i style="background-image:url(media/violin.jpg)"></i><i style="background-image:url(media/trumpet.jpg)"></i><i style="background-image:url(media/flute.jpg)"></i></div>
+  <div class="wiz-top">
+    <a class="logo" href="#home" aria-label="Cadenzra home">Cadenzra</a>
+    <span><span class="who" id="who-w"></span> <button class="btn ghost sm" type="button" id="out-w">Sign out</button></span>
+  </div>
+  <div class="wiz-body"><div class="wiz-step" id="step"></div><aside class="wiz-preview" id="preview" aria-label="Preview of your first post"></aside></div>
+  <div class="wiz-keys"><div class="keyboard" id="kb-wiz" aria-hidden="true"></div></div>
+</div>
+
+<!-- the planner -->
+<div class="app-shell" id="dash" hidden>
+  <aside class="side">
+    <a class="logo" href="#home" aria-label="Cadenzra home">Cadenzra</a>
+    <nav class="nav" id="nav" aria-label="App sections">
+      <button data-view="ideas" class="active">Posts to write</button>
+      <button data-view="plan">This week</button>
+      <button data-view="past">Past posts</button>
+      <button data-view="edit">Your business</button>
+    </nav>
+    <div class="foot"><span class="who" id="who-d"></span><br><a href="#" id="out-d" style="text-decoration:underline">Sign out</a></div>
+  </aside>
+  <main class="main" id="appmain">
+    <p class="live" id="live" role="status" aria-live="polite"></p>
+
+    <section class="view active" id="view-ideas">
+      <h1 class="serif">Your posts, <em>written.</em></h1>
+      <p class="sub" id="ideas-sub">Ideas written for your business. Add the ones you like to this week's plan.</p>
+      <div class="filters" id="filters"></div>
+      <div class="bar-actions" style="margin:-6px 0 22px">
+        <button class="btn sm" id="refresh-btn">New ideas</button>
+        <button class="btn sm ghost" id="more-btn">Show more</button>
+        <span class="status" id="ideas-status" role="status"></span><span class="tag" id="ai-note"></span>
+      </div>
+      <div class="fb-box"><label for="fb-text">Not quite right? Tell it what to change, then it rewrites them.</label>
+        <div class="fb-row"><input id="fb-text" placeholder="Shorter. More about pricing. No hashtags. Less salesy."><button class="btn sm" id="fb-go" type="button">Rewrite</button><button class="btn sm ghost" id="fb-clear" type="button">Reset</button></div></div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="view" id="view-plan">
+      <h1 class="serif">Play the <em>week.</em></h1>
+      <p class="sub" id="plan-sub">Move posts between days, tick them off as you publish.</p>
+      <div class="meter">
+        <div class="track" aria-hidden="true"><div class="fill" id="meter-fill"></div></div>
+        <div class="tag" id="meter-label"></div>
+      </div>
+      <div class="bar-actions" style="margin:-6px 0 22px">
+        <button class="btn sm" id="autofill-btn">Fill my week</button>
+        <button class="btn sm ghost" id="clearplan-btn">Clear plan</button>
+        <span class="tag" id="streak-label"></span>
+      </div>
+      <div class="plan-week" id="plan-week"></div>
+    </section>
+
+    <section class="view" id="view-past">
+      <h1 class="serif">Your past <em>posts.</em></h1>
+      <p class="sub">Cadenzra reads these to match how you write, avoid repeating what you have already said, and find what is missing. Mark the ones that did well.</p>
+      <div class="past-voice" id="past-voice"></div>
+      <div class="fb-box"><label for="past-new">Paste posts. Separate them with a line containing ---</label><textarea class="wiz-area" id="past-new" style="min-height:130px"></textarea>
+        <div class="fb-row"><button class="btn sm" id="past-add" type="button">Add posts</button><span class="status" id="past-status" role="status"></span></div></div>
+      <div class="past-list" id="past-list"></div>
+    </section>
+
+    <section class="view" id="view-edit">
+      <h1 class="serif">Your <em>business.</em></h1>
+      <p class="sub">Everything you told Cadenzra. Change anything, then save. Your next ideas will use it.</p>
+      <div id="bizform"></div>
+      <div class="bar-actions" style="margin-top:26px"><button class="btn" id="biz-save" type="button">Save changes</button><span class="status" id="biz-status" role="status"></span></div>
+      <div class="bar-actions" style="margin-top:14px"><button class="btn ghost sm" id="redo-btn" type="button">Go through the questions one at a time again</button></div>
+    </section>
+  </main>
+</div>
+
+</div>
 <script src="js/landing.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/writer.js"></script>
+<script src="js/config.js"></script>
+<script src="js/fb.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/router.js"></script>
 </body>
 </html>

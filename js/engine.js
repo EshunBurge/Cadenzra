@@ -394,7 +394,7 @@
       if(bannedIn(joined, profile && profile.avoid)){ dropped++; return; }
       var it = {
         platform: platform, format: String(i.format || ""), pillar: String(i.pillar || ""),
-        title: String(i.title), hook: String(i.hook || ""), body: String(i.body),
+        title: String(i.title), hook: String(i.hook || ""), body: String(i.body), why: String(i.why || ""),
         tags: Array.isArray(i.tags) ? i.tags.slice(0, 6).map(String) : [], slot: PLATFORMS[platform].slot, source: "ai"
       };
       it.id = hash(platform + "|" + it.title + "|" + it.hook + "|" + Date.now() + Math.random());
