@@ -98,6 +98,7 @@ CZ.ready = (async function(){
     db = F.getFirestore(fb);
     CZ.ok = true;
     CZ.user = function(){ return auth.currentUser; };
+    CZ.token = function(){ return auth.currentUser.getIdToken(); };
     CZ.signUp = async function(name, email, pw){
       var r = await A.createUserWithEmailAndPassword(auth, email, pw);
       if(name){ try{ await A.updateProfile(r.user, { displayName: name }); }catch(e){} }

@@ -6,7 +6,8 @@
   "main": "cadenzra-worker.js",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
-  // Approximate, counted per Cloudflare location. One refresh sends one request per platform.
+  // Approximate, counted per Cloudflare location. VISITOR_LIMIT applies per address and per user.
+  // One refresh sends one request per platform.
   "ratelimits": [
     { "name": "VISITOR_LIMIT", "namespace_id": "4101", "simple": { "limit": 20, "period": 60 } },
     { "name": "TOTAL_LIMIT", "namespace_id": "4102", "simple": { "limit": 60, "period": 60 } }

@@ -92,18 +92,21 @@
       : Promise.resolve(null);
     return samplerPromise;
   }
+  // The AI endpoint only accepts real accounts, not ones kept on this device.
+  function canUseEndpoint(){ return !!(window.CADENZRA_AI_ENDPOINT && window.CZ && CZ.ok && CZ.user()); }
   function askModel(prompt){
     return getSampler().then(function(sample){
       if(sample) return sample(prompt, { modelTier:"default", cache:false }).then(function(r){ return r.text; });
-      if(window.CADENZRA_AI_ENDPOINT){
-        return fetch(window.CADENZRA_AI_ENDPOINT, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ prompt: prompt, data: [] }) })
+      if(canUseEndpoint()){
+        return CZ.token()
+          .then(function(token){ return fetch(window.CADENZRA_AI_ENDPOINT, { method:"POST", headers:{ "Content-Type":"application/json", "Authorization":"Bearer " + token }, body: JSON.stringify({ prompt: prompt, data: [] }) }); })
           .then(function(r){ if(!r.ok) throw new Error("status " + r.status); return r.json(); })
           .then(function(j){ if(j.error || !j.text) throw new Error(j.error || "empty"); return j.text; });
       }
       return Promise.reject({ code:"no_ai" });
     });
   }
-  function aiAvailable(){ return getSampler().then(function(s){ return !!s || !!window.CADENZRA_AI_ENDPOINT; }); }
+  function aiAvailable(){ return getSampler().then(function(s){ return !!s || canUseEndpoint(); }); }
 
   function titlesFor(k){ return state.ideas.concat(state.plan).filter(function(i){ return i.platform === k; }).map(function(i){ return i.title; }); }
 
