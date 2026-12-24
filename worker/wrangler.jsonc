@@ -1,0 +1,14 @@
+{
+  // Deploys the AI proxy. Run from this folder: npx wrangler deploy
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "cadenzra-ai",
+  "account_id": "610c752cd6c7c8af7a080ae4b6a0771a",
+  "main": "cadenzra-worker.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  // Approximate, counted per Cloudflare location. One refresh sends one request per platform.
+  "ratelimits": [
+    { "name": "VISITOR_LIMIT", "namespace_id": "4101", "simple": { "limit": 20, "period": 60 } },
+    { "name": "TOTAL_LIMIT", "namespace_id": "4102", "simple": { "limit": 60, "period": 60 } }
+  ]
+}
