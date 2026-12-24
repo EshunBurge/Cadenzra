@@ -1,0 +1,8 @@
+# Only the files allowed below are published to cadenzra.com.
+/*
+!/*.html
+!/css
+!/js
+!/img
+!/media
+.DS_Store
